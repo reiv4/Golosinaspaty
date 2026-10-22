@@ -75,6 +75,16 @@ public class Producto {
            }
            stock=stock+cantidad;
        }
+            public void mostrarDatos() {
+        System.out.println("Codigo: " + codigo);
+        System.out.println("Nombre: " + nombre);
+        System.out.printf("Precio: S/ %.2f%n", precio);
+        System.out.println("Stock: " + stock);
+        System.out.println("ID de categoria: "
+                           + categoria.getCategoria());
+        System.out.println("Categoria: "
+                           + categoria.getNombre());
+    }
     }
     }
 }
