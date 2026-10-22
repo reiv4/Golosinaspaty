@@ -60,7 +60,21 @@ public class Producto {
             this.categoria=categoria;
         }
         Public boolean hayStock(int cantidad){
-        
+        return cantidad>0 && stock>= cantidad;
+    }
+       Public boolean reducirStock(int cantidad){
+        if(hayStock(cantidad)){
+            stock=stock-cantidad;
+            return true;
+        }else{
+            return false;
+        }
+        Public void aumentarStocl(int cantidad){
+           if(cantidad<=0){
+               throw new IllegalArgumentException( "La cantidad debe ser mayor que cero");
+           }
+           stock=stock+cantidad;
+       }
     }
     }
 }
