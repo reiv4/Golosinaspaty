@@ -16,60 +16,62 @@ public class Producto {
       setStock(stock);
       setCategoria(categoria);  
 }
-    Public String getCodigo(){
+    public String getCodigo(){
         return codigo;
     }
-    Public void setCodigo(String codigo){
+    public void setCodigo(String codigo){
         if(codigo==null || codigo.trim().isEmpty()){
-            throw new IlegalArguemntException("El codigo del producto no puede estar vacio");
+            throw new IllegalArgumentException("El codigo del producto no puede estar vacio");
         }
         this.codigo=codigo;
     }
-    Public String getNombre(){
+    public String getNombre(){
         return nombre;
     }
-    Public void setNombre(String nombre){
+    public void setNombre(String nombre){
         if(nombre ==null || nombre.trim().isEmpty()){
-            throw IlegalArgumentException("el nombre del producto no puede estar vacio");
+            throw new IllegalArgumentException("el nombre del producto no puede estar vacio");
             
         }
         this.nombre=nombre;
     }
-    Public double getPrecio(){
+    public double getPrecio(){
         return precio;
     }
-    Public void setPrecio(double precio){
+    public void setPrecio(double precio){
         if(precio<0){
-            throw new IlegalArgumentException("El precio no puede ser negativo")
+            throw new IllegalArgumentException("El precio no puede ser negativo");
         }
         this.precio=precio;
     }
-    Public int getStock(){
+    public int getStock(){
         return stock;
     }
-    Public void setStock(int stock){
+    public void setStock(int stock){
         if(stock<0){
-            throw new IlegalArgumentException("El stock no puede ser negativo");
+           throw new IllegalArgumentException("El stock no puede ser negativo");
             
         }
         this.stock=stock;
     }
-    Public void setCategoria(Categoria categoria){
+    public void setCategoria(Categoria categoria){
         if(categoria==null){
-            throw new IlegalArgumentException("El rpoducto debe tener una categoria");
+            throw new IllegalArgumentException("El rpoducto debe tener una categoria");
+        }
             this.categoria=categoria;
         }
-        Public boolean hayStock(int cantidad){
+        public boolean hayStock(int cantidad){
         return cantidad>0 && stock>= cantidad;
     }
-       Public boolean reducirStock(int cantidad){
+       public boolean reducirStock(int cantidad){
         if(hayStock(cantidad)){
             stock=stock-cantidad;
             return true;
         }else{
             return false;
         }
-        Public void aumentarStocl(int cantidad){
+       }
+        public void aumentarStock(int cantidad){
            if(cantidad<=0){
                throw new IllegalArgumentException( "La cantidad debe ser mayor que cero");
            }
@@ -84,8 +86,6 @@ public class Producto {
                            + categoria.getCategoria());
         System.out.println("Categoria: "
                            + categoria.getNombre());
-    }
-    }
     }
 }
 
