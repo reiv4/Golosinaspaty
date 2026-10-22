@@ -1,4 +1,3 @@
-
 package golosinaspaty;
 import java.util.ArrayList; 
 
@@ -14,7 +13,7 @@ public class Venta {
         this.detalles = new ArrayList<>();
         this.total = 0.0;
     }
-
+    
     private void setNumeroVenta(int numeroVenta) {
         if (numeroVenta <= 0) {
             throw new IllegalArgumentException(
@@ -47,9 +46,6 @@ public class Venta {
         return total;
     }
 
-    // ---------- Métodos ----------
-
-    /** Agrega un detalle a la venta y actualiza el total. */
     public void agregarDetalle(DetalleVenta detalle) {
         if (detalle == null) {
             throw new IllegalArgumentException(
@@ -71,7 +67,6 @@ public class Venta {
         return true;
     }
 
-    /** Suma los subtotales de los detalles, guarda y devuelve el total. */
     public double calcularTotal() {
         double suma = 0.0;
         for (DetalleVenta d : detalles) {
