@@ -14,9 +14,11 @@ public class Producto {
       setNombre(nombre);
       setPrecio(precio);
       setStock(stock);
-      setCategoria(categoria);
-      
+      setCategoria(categoria);  
 }
+    Public String getCodigo(){
+        return codigo;
+    }
 }
 
 
