@@ -10,7 +10,12 @@ public class Producto {
    
     
     public Producto(String codigo,String nombre,double precio,int stock,Categoria categoria ){
-        
+      setCodigo(codigo);
+      setNombre(nombre);
+      setPrecio(precio);
+      setStock(stock);
+      setCategoria(categoria);
+      
 }
 }
 
