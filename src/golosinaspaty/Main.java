@@ -15,11 +15,11 @@ public class Main {
         System.out.println(" 3. Buscar productos por nombre ");
         System.out.println(" 4. Consultar productos con bajo stock ");
         System.out.println(" 5. Actualizar precio ");
-        System.out.println(" 6. Registrar reposición de stock ");
+        System.out.println(" 6. Registrar reposicion de stock ");
         System.out.println(" 7. Registrar venta ");
         System.out.println(" 8. Registrar nuevo producto ");
         System.out.println(" 9. Salir ");
-        System.out.println(" Seleccione una opción ");
+        System.out.println(" Seleccione una opcion ");
         opcion=sc.nextInt();
         
             switch (opcion) {
@@ -40,7 +40,7 @@ public class Main {
             case 3:{
                 System.out.println("Ingresar el nombre del producto");
                 String nombre=sc.next();
-                Producto pEncontrado = inventario.buscarProducto(nombre);
+                Producto pEncontrado = inventario.buscarPorNombre(nombre);
                 if (pEncontrado == null){
                    System.out.println("Producto no encontrado");
                 } else {
@@ -70,7 +70,7 @@ public class Main {
                 System.out.println("Ingresar la cantidad a reponer");
                 int cantidad=sc.nextInt();
                 if (inventario.registrarReposicion(codigo, cantidad)){
-                   System.out.println("Reposición registrada");
+                   System.out.println("Reposicion registrada");
                 } else {
                    System.out.println("No se pudo registrar la reposición");
                 }  
@@ -86,13 +86,15 @@ public class Main {
             do{
                 System.out.println("Ingresar el codigo del producto");
                 String codigo=sc.next();
-                System.out.println("Ingresar la cantidad a reponer");
+                System.out.println("Ingresar la cantidad a vender");
                 int cantidad=sc.nextInt();
                 Producto pEncontrado = inventario.buscarProducto(codigo);
                 if (pEncontrado==null){
                     System.out.println("El producto no fue encontrado");
-                } else if (!pEncontrado.hayStock(cantidad)) {
-                    System.out.println("Cantidad invalida");
+                } else if (cantidad <=0){
+                    System.out.println("La cantidad debe ser mayor que cero");
+                }else if (!pEncontrado.hayStock(cantidad)) {
+                    System.out.println("Stock insuficiente");
                 }else{
                     DetalleVenta detalle = new DetalleVenta(pEncontrado,cantidad);
                     venta.agregarDetalle(detalle);
@@ -102,15 +104,35 @@ public class Main {
                     System.out.println("1. Si");                                    
                     System.out.println("2. No"); 
                     agregar = sc.nextInt();
-            } while (agregar==1);{
-                if (venta.verificarDisponibilidad()) {
-                    System.out.println("Los productos tienen stock suficiente");                   
-                } else {
-                    System.out.println("Stock insuficiente del producto");                    
-                }
-            }
-            }
+            } while (agregar==1);
+                if (venta.getDetalles().isEmpty()) {
+                    System.out.println("La venta no contiene productos");                   
                 break;
+                }
+                java.util.Map<Producto, Integer>cantidades= new java.util.LinkedHashMap<>();
+                for (DetalleVenta detalle : venta.getDetalles()){
+                    Producto p = detalle.getProducto();
+                    cantidades.put(p, cantidades.getOrDefault(p, 0) + detalle.getCantidad());
+                }
+                boolean stockSuficiente =true;
+                for (java.util.Map.Entry<Producto, Integer> entrada : cantidades.entrySet()) {                    
+                    if (!entrada.getKey().hayStock(entrada.getValue())){
+                        System.out.println("Stock insuficiente para " + entrada.getKey().getNombre());
+                        stockSuficiente = false;
+                    }
+                }
+                if (stockSuficiente) {
+                    for (java.util.Map.Entry<Producto, Integer> entrada: cantidades.entrySet()) {
+                          entrada.getKey().reducirStock(entrada.getValue());
+                    }
+                          System.out.println("Venta registrada ");
+                          venta.mostrarComprobante();
+                } else {
+                     System.out.println("Venta cancelada. No se desconto el stock");
+                    }
+              break;
+
+            }
             case 8:
                 System.out.println("Ingrese el codigo del producto:");
                 String codigo = sc.next();
@@ -149,11 +171,13 @@ public class Main {
                     System.out.println("No se pudo registrar el producto.");
                 }
                 break;
-
-                 default:
-                throw new AssertionError();
+            case 9:
+                System.out.println("Salio del Sistema");
+                 break;
+            default:
+                System.out.println("Opcion no valida");
             }
-           
+                
         } while (opcion !=9);
       
     } 
