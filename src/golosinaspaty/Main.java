@@ -92,7 +92,7 @@ public class Main {
                 if (pEncontrado==null){
                     System.out.println("El producto no fue encontrado");
                 } else if (cantidad <=0){
-                    System.out.println("La cantidad debe ser mayor que cero");
+                    System.out.println("La cantidad debe ser mayor a cero");
                 }else if (!pEncontrado.hayStock(cantidad)) {
                     System.out.println("Stock insuficiente");
                 }else{
@@ -177,7 +177,7 @@ public class Main {
             default:
                 System.out.println("Opcion no valida");
             }
-                
+               
         } while (opcion !=9);
       
     } 
