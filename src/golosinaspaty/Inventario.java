@@ -87,7 +87,7 @@ public class Inventario {
         System.out.println("PRODUCTOS DE " + nombreBodega);
         for (Producto p : productos) {
             System.out.printf("%s | %s | S/ %.2f | Stock: %d%n",
-                    p.getCodigo(), p.getNombre(), p.getPrecio(), p.getExistencias());
+                    p.getCodigo(), p.getNombre(), p.getPrecio(), p.getStock());
         }
     }
 
@@ -95,8 +95,8 @@ public class Inventario {
         System.out.println("Productos con menos de " + STOCK_MINIMO + " unidades:");
         boolean hayBajos = false;
         for (Producto p : productos) {
-            if (p.getExistencias() < STOCK_MINIMO) {
-                System.out.println("- " + p.getNombre() + " (" + p.getExistencias() + ")");
+            if (p.getStock() < STOCK_MINIMO) {
+                System.out.println("- " + p.getNombre() + " (" + p.getStock() + ")");
                 hayBajos = true;
             }
         }
@@ -114,7 +114,7 @@ public class Inventario {
         if (p == null || cantidad <= 0) {
             return false;
         }
-        p.reponer(cantidad);
+        p.aumentarStock(cantidad);
         return true;
     }
 
@@ -123,7 +123,7 @@ public class Inventario {
         if (p == null || cantidad <= 0) {
             return false;
         }
-        return p.getExistencias() >= cantidad;
+        return p.getStock() >= cantidad;
     }
 
     public boolean descontarExistencias(String codigo, int cantidad) {
@@ -131,6 +131,6 @@ public class Inventario {
         if (p == null || cantidad <= 0) {
             return false;
         }
-        return p.vender(cantidad);
+        return p.reducirStock(cantidad);
     }
 }
