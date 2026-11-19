@@ -13,7 +13,6 @@ public class Venta {
         this.detalles = new ArrayList<>();
         this.total = 0.0;
     }
-    
     private void setNumeroVenta(int numeroVenta) {
         if (numeroVenta <= 0) {
             throw new IllegalArgumentException(
@@ -21,7 +20,6 @@ public class Venta {
         }
         this.numeroVenta = numeroVenta;
     }
-
     private void setFecha(String fecha) {
         if (fecha == null || fecha.trim().isEmpty()) {
             throw new IllegalArgumentException(
@@ -33,40 +31,48 @@ public class Venta {
     public int getNumeroVenta() {
         return numeroVenta;
     }
-
     public String getFecha() {
         return fecha;
     }
-
     public ArrayList<DetalleVenta> getDetalles() {
         return new ArrayList<>(detalles);
     }
-
     public double getTotal() {
         return total;
     }
-
-    public void agregarDetalle(DetalleVenta detalle) {
-        if (detalle == null) {
-            throw new IllegalArgumentException(
-                "El detalle de venta no puede ser nulo.");
-        }
+    public void agregarDetalle(Producto producto, int cantidad) {
+       DetalleVenta detalle = new DetalleVenta(producto, cantidad);
         detalles.add(detalle);
         calcularTotal();
     }
-
     public boolean verificarDisponibilidad() {
-        if (detalles.isEmpty()) {
-            return false;
+         if (detalles.isEmpty()) {
+        return false;
+    }
+    for (int i = 0; i < detalles.size(); i++) {
+        String codigo = detalles.get(i).getProducto().getCodigo();
+        boolean productoVerificado = false;
+
+        for (int k = 0; k < i; k++) {
+            if (detalles.get(k).getProducto().getCodigo().equals(codigo)) {
+                productoVerificado = true;
+                break;
+            }
         }
-        for (DetalleVenta d : detalles) {
-            if (!d.getProducto().hayStock(d.getCantidad())) {
+        if (!productoVerificado) {
+            int cantidadTotal = 0;
+            for (int j = 0; j < detalles.size(); j++) {
+                if (detalles.get(j).getProducto().getCodigo().equals(codigo)) {
+                    cantidadTotal += detalles.get(j).getCantidad();
+                }
+            }
+            if (!detalles.get(i).getProducto().hayStock(cantidadTotal)) {
                 return false;
             }
         }
-        return true;
     }
-
+      return true;
+  }
     public double calcularTotal() {
         double suma = 0.0;
         for (DetalleVenta d : detalles) {
@@ -75,7 +81,6 @@ public class Venta {
         this.total = suma;
         return total;
     }
-
     public void mostrarComprobante() {
         System.out.println("--------------------------------");
         System.out.println("        GOLOSINAS PATY");
