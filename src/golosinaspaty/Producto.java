@@ -30,7 +30,7 @@ public class Producto {
     }
     public void setNombre(String nombre){
         if(nombre ==null || nombre.trim().isEmpty()){
-            throw new IllegalArgumentException("el nombre del producto no puede estar vacio");
+            throw new IllegalArgumentException("El nombre del producto no puede estar vacio");
             
         }
         this.nombre=nombre;
@@ -56,7 +56,7 @@ public class Producto {
     }
     public void setCategoria(Categoria categoria){
         if(categoria==null){
-            throw new IllegalArgumentException("El rpoducto debe tener una categoria");
+            throw new IllegalArgumentException("El producto debe tener una categoria");
         }
             this.categoria=categoria;
     }
@@ -73,7 +73,7 @@ public class Producto {
     }
     public void aumentarStock(int cantidad){
         if(cantidad<=0){
-           throw new IllegalArgumentException( "La cantidad debe ser mayor que cero");
+           throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
         }
         stock=stock+cantidad;
     }

@@ -31,7 +31,7 @@ public class MovimientoExistencia {
 
     private void setFecha(String fecha) {
         if (fecha == null || fecha.trim().isEmpty()) {
-            throw new IllegalArgumentException("La fecha no puede estar vaciaa.");
+            throw new IllegalArgumentException("La fecha no puede estar vacia.");
         }
         this.fecha = fecha.trim();
     }

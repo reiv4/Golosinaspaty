@@ -22,7 +22,7 @@ public class Reposicion extends MovimientoExistencia {
     // cambiamos el tipo para indicar que es una reposición
     @Override
     public String getTipo() {
-        return "Reposición";
+        return "Reposicion";
     }
 
     // mostramos los datos del padre y agregamos el proveedor
