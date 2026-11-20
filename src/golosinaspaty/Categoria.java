@@ -9,8 +9,8 @@ public class Categoria {
         setNombre(nombre);
     }
     
-    public int getCategoria(){
-        return idCategoria;
+    public int getIdCategoria() {
+//        return idCategoria;
     }
     
     public void setIdCategoria(int idCategoria){

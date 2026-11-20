@@ -59,33 +59,31 @@ public class Producto {
             throw new IllegalArgumentException("El rpoducto debe tener una categoria");
         }
             this.categoria=categoria;
-        }
-        public boolean hayStock(int cantidad){
+    }
+    public boolean hayStock(int cantidad){
         return cantidad>0 && stock>= cantidad;
     }
-       public boolean reducirStock(int cantidad){
+    public boolean reducirStock(int cantidad){
         if(hayStock(cantidad)){
             stock=stock-cantidad;
             return true;
         }else{
             return false;
         }
-       }
-        public void aumentarStock(int cantidad){
-           if(cantidad<=0){
-               throw new IllegalArgumentException( "La cantidad debe ser mayor que cero");
-           }
-           stock=stock+cantidad;
-       }
-            public void mostrarDatos() {
-        System.out.println("Codigo: " + codigo);
-        System.out.println("Nombre: " + nombre);
-        System.out.printf("Precio: S/ %.2f%n", precio);
-        System.out.println("Stock: " + stock);
-        System.out.println("ID de categoria: "
-                           + categoria.getCategoria());
-        System.out.println("Categoria: "
-                           + categoria.getNombre());
+    }
+    public void aumentarStock(int cantidad){
+        if(cantidad<=0){
+           throw new IllegalArgumentException( "La cantidad debe ser mayor que cero");
+        }
+        stock=stock+cantidad;
+    }
+    public void mostrarDatos() {
+       System.out.println("Codigo: " + codigo);
+       System.out.println("Nombre: " + nombre);
+       System.out.printf("Precio: S/ %.2f%n", precio);
+       System.out.println("Stock: " + stock);
+       System.out.println("ID de categoria: " + categoria.getIdCategoria());
+       System.out.println("Categoria: " + categoria.getNombre());
     }
 }
 
