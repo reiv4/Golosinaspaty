@@ -16,14 +16,14 @@ public class Venta {
     private void setNumeroVenta(int numeroVenta) {
         if (numeroVenta <= 0) {
             throw new IllegalArgumentException(
-                "El número de venta debe ser mayor que 0.");
+                "El numero de venta debe ser mayor que 0.");
         }
         this.numeroVenta = numeroVenta;
     }
     private void setFecha(String fecha) {
         if (fecha == null || fecha.trim().isEmpty()) {
             throw new IllegalArgumentException(
-                "La fecha no puede ser nula ni vacía.");
+                "La fecha no puede ser nula ni vacia.");
         }
         this.fecha = fecha.trim();
     }
