@@ -1,6 +1,7 @@
 
 package golosinaspaty;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class Main {
     public static void main(String[] args){
@@ -18,7 +19,8 @@ public class Main {
         System.out.println(" 6. Registrar reposicion de stock ");
         System.out.println(" 7. Registrar venta ");
         System.out.println(" 8. Registrar nuevo producto ");
-        System.out.println(" 9. Salir ");
+        System.out.println(" 9. Consultar movimientos ");
+        System.out.println(" 10. Salir ");
         System.out.println(" Seleccione una opcion ");
         opcion=sc.nextInt();
         
@@ -69,7 +71,12 @@ public class Main {
                 String codigo=sc.next();
                 System.out.println("Ingresar la cantidad a reponer");
                 int cantidad=sc.nextInt();
-                if (inventario.registrarReposicion(codigo, cantidad)){
+                sc.nextLine();
+                System.out.println("Ingresar la fecha");
+                String fecha = sc.nextLine();
+                System.out.println("Ingresar el nombre del proveedor");
+                String proveedor = sc.nextLine();
+                if (inventario.registrarReposicion(codigo, cantidad,fecha, proveedor)){
                    System.out.println("Reposicion registrada");
                 } else {
                    System.out.println("No se pudo registrar la reposición");
@@ -96,8 +103,7 @@ public class Main {
                 }else if (!pEncontrado.hayStock(cantidad)) {
                     System.out.println("Stock insuficiente");
                 }else{
-                    DetalleVenta detalle = new DetalleVenta(pEncontrado,cantidad);
-                    venta.agregarDetalle(detalle);
+                    venta.agregarDetalle(pEncontrado, cantidad);
                     System.out.println("Producto agregado a la venta");
                 }
                     System.out.println("¿Desea agregar otro producto?");                                    
@@ -122,8 +128,13 @@ public class Main {
                     }
                 }
                 if (stockSuficiente) {
-                    for (java.util.Map.Entry<Producto, Integer> entrada: cantidades.entrySet()) {
-                          entrada.getKey().reducirStock(entrada.getValue());
+                   for (java.util.Map.Entry<Producto, Integer> entrada : cantidades.entrySet()) {
+                    inventario.descontarExistencias(
+                        entrada.getKey().getCodigo(),
+                        entrada.getValue(),
+                        fecha,
+                        numVenta
+                     );
                     }
                           System.out.println("Venta registrada ");
                           venta.mostrarComprobante();
@@ -134,6 +145,7 @@ public class Main {
 
             }
             case 8:
+                try {
                 System.out.println("Ingrese el codigo del producto:");
                 String codigo = sc.next();
 
@@ -158,7 +170,7 @@ public class Main {
 
                 System.out.println("Ingrese el nombre de la categoria:");
                 String nombreCategoria = sc.nextLine();
-
+                
                 Categoria categoria = new Categoria(idCategoria, nombreCategoria);
 
                 Producto producto = new Producto(
@@ -170,15 +182,26 @@ public class Main {
                 } else {
                     System.out.println("No se pudo registrar el producto.");
                 }
+                
+                } catch (InputMismatchException e) {
+                  System.out.println("Error: debe ingresar un valor numerico valido.");
+                  sc.nextLine();
+                  
+                } catch (IllegalArgumentException e) {
+                System.out.println("Error al registrar el producto: " + e.getMessage());
+                }
                 break;
             case 9:
+                inventario.listarMovimientos();
+                 break;
+            case 10:
                 System.out.println("Salio del Sistema");
                  break;
             default:
                 System.out.println("Opcion no valida");
             }
                
-        } while (opcion !=9);
+        } while (opcion !=10);
       
     } 
         
