@@ -6,15 +6,18 @@ public class Inventario {
     private static int totalRegistrados = 0;
     private String nombreBodega;
     private final ArrayList<Producto> productos;
+    private final ArrayList<MovimientoExistencia> movimientos;
 
     public Inventario() {
         setNombreBodega("Golosinas Paty");
         this.productos = new ArrayList<>();
+        this.movimientos = new ArrayList<>();
     }
 
     public Inventario(String nombreBodega) {
         setNombreBodega(nombreBodega);
         this.productos = new ArrayList<>();
+        this.movimientos = new ArrayList<>();
     }
 
     public String getNombreBodega() {
@@ -30,6 +33,10 @@ public class Inventario {
 
     public ArrayList<Producto> getProductos() {
         return new ArrayList<>(productos);
+    }
+
+    public ArrayList<MovimientoExistencia> getMovimientos() {
+        return new ArrayList<>(movimientos);
     }
 
     public int getCantidadProductos() {
@@ -86,8 +93,7 @@ public class Inventario {
         }
         System.out.println("PRODUCTOS DE " + nombreBodega);
         for (Producto p : productos) {
-            System.out.printf("%s | %s | S/ %.2f | Stock: %d%n",
-                    p.getCodigo(), p.getNombre(), p.getPrecio(), p.getStock());
+            System.out.println(p.getCodigo() + " - " + p.getNombre() + " - S/ " + p.getPrecio() + " - Stock: " + p.getStock());
         }
     }
 
@@ -105,17 +111,27 @@ public class Inventario {
         }
     }
 
-    public boolean registrarReposicion(String codigo, int cantidad) {
-        Producto p = buscarProducto(codigo);
-        return registrarReposicion(p, cantidad);
+    private void registrarMovimiento(MovimientoExistencia m) {
+        movimientos.add(m);
     }
 
-    public boolean registrarReposicion(Producto p, int cantidad) {
+    public boolean registrarReposicion(String codigo, int cantidad, String fecha, String proveedor) {
+        Producto p = buscarProducto(codigo);
+        return registrarReposicion(p, cantidad, fecha, proveedor);
+    }
+
+    public boolean registrarReposicion(Producto p, int cantidad, String fecha, String proveedor) {
         if (p == null || cantidad <= 0) {
             return false;
         }
-        p.aumentarStock(cantidad);
-        return true;
+        try {
+            Reposicion r = new Reposicion(p, cantidad, fecha, proveedor);
+            p.aumentarStock(cantidad);
+            registrarMovimiento(r);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     public boolean hayStock(String codigo, int cantidad) {
@@ -123,14 +139,33 @@ public class Inventario {
         if (p == null || cantidad <= 0) {
             return false;
         }
-        return p.getStock() >= cantidad;
+        return p.hayStock(cantidad);
     }
 
-    public boolean descontarExistencias(String codigo, int cantidad) {
+    public boolean descontarExistencias(String codigo, int cantidad, String fecha, int numeroVenta) {
         Producto p = buscarProducto(codigo);
-        if (p == null || cantidad <= 0) {
+        if (p == null || !p.hayStock(cantidad)) {
             return false;
         }
-        return p.reducirStock(cantidad);
+        try {
+            SalidaPorVenta s = new SalidaPorVenta(p, cantidad, fecha, numeroVenta);
+            p.reducirStock(cantidad);
+            registrarMovimiento(s);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    public void listarMovimientos() {
+        if (movimientos.isEmpty()) {
+            System.out.println("No hay movimientos registrados");
+            return;
+        }
+        System.out.println("MOVIMIENTOS DE " + nombreBodega);
+        for (MovimientoExistencia m : movimientos) {
+            m.mostrarDatos();
+            System.out.println("--------------------");
+        }
     }
 }
