@@ -83,67 +83,74 @@ public class Main {
                 }  
             }
                 break;
-            case 7:{
+            case 7: {
                 System.out.println("Ingresar el numero de venta");
-                int numVenta=sc.nextInt();
-                System.out.println("Ingresar la fecha de venta");
-                String fecha=sc.next();
-                Venta venta = new Venta(numVenta, fecha);
-                int agregar=0;
-            do{
-                System.out.println("Ingresar el codigo del producto");
-                String codigo=sc.next();
-                System.out.println("Ingresar la cantidad a vender");
-                int cantidad=sc.nextInt();
-                Producto pEncontrado = inventario.buscarProducto(codigo);
-                if (pEncontrado==null){
-                    System.out.println("El producto no fue encontrado");
-                } else if (cantidad <=0){
-                    System.out.println("La cantidad debe ser mayor a cero");
-                }else if (!pEncontrado.hayStock(cantidad)) {
-                    System.out.println("Stock insuficiente");
-                }else{
-                    venta.agregarDetalle(pEncontrado, cantidad);
-                    System.out.println("Producto agregado a la venta");
-                }
-                    System.out.println("¿Desea agregar otro producto?");                                    
-                    System.out.println("1. Si");                                    
-                    System.out.println("2. No"); 
-                    agregar = sc.nextInt();
-            } while (agregar==1);
-                if (venta.getDetalles().isEmpty()) {
-                    System.out.println("La venta no contiene productos");                   
-                break;
-                }
-                java.util.Map<Producto, Integer>cantidades= new java.util.LinkedHashMap<>();
-                for (DetalleVenta detalle : venta.getDetalles()){
-                    Producto p = detalle.getProducto();
-                    cantidades.put(p, cantidades.getOrDefault(p, 0) + detalle.getCantidad());
-                }
-                boolean stockSuficiente =true;
-                for (java.util.Map.Entry<Producto, Integer> entrada : cantidades.entrySet()) {                    
-                    if (!entrada.getKey().hayStock(entrada.getValue())){
-                        System.out.println("Stock insuficiente para " + entrada.getKey().getNombre());
-                        stockSuficiente = false;
-                    }
-                }
-                if (stockSuficiente) {
-                   for (java.util.Map.Entry<Producto, Integer> entrada : cantidades.entrySet()) {
-                    inventario.descontarExistencias(
-                        entrada.getKey().getCodigo(),
-                        entrada.getValue(),
-                        fecha,
-                        numVenta
-                     );
-                    }
-                          System.out.println("Venta registrada ");
-                          venta.mostrarComprobante();
-                } else {
-                     System.out.println("Venta cancelada. No se desconto el stock");
-                    }
-              break;
+                int numVenta = sc.nextInt();
 
-            }
+                System.out.println("Ingresar la fecha de venta");
+                String fecha = sc.next();
+
+                Venta venta = new Venta(numVenta, fecha);
+                int agregar;
+
+                do {
+                    System.out.println("Ingresar el codigo del producto");
+                    String codigo = sc.next();
+
+                    System.out.println("Ingresar la cantidad a vender");
+                    int cantidad = sc.nextInt();
+
+                    Producto pEncontrado = inventario.buscarProducto(codigo);
+
+                    if (pEncontrado == null) {
+                        System.out.println("El producto no fue encontrado");
+                    } else if (cantidad <= 0) {
+                        System.out.println("La cantidad debe ser mayor a cero");
+                    } else {
+                        venta.agregarDetalle(pEncontrado, cantidad);
+                        System.out.println("Producto agregado a la venta");
+                    }
+
+                    System.out.println("¿Desea agregar otro producto?");
+                    System.out.println("1. Si");
+                    System.out.println("2. No");
+                    agregar = sc.nextInt();
+
+                   } while (agregar == 1);
+
+                    if (venta.getDetalles().isEmpty()) {
+                    System.out.println("La venta no contiene productos");
+                    break;
+                    }
+
+                    if (venta.verificarDisponibilidad()) {
+                    boolean descuentoCorrecto = true;
+
+                    for (DetalleVenta detalle : venta.getDetalles()) {
+                        if (!inventario.descontarExistencias(
+                                detalle.getProducto().getCodigo(),
+                                detalle.getCantidad(),
+                                fecha,
+                                numVenta)) {
+
+                            descuentoCorrecto = false;
+                            break;
+                        }
+                    }
+
+                    if (descuentoCorrecto) {
+                    System.out.println("Venta registrada");
+                    venta.mostrarComprobante();
+                    } else {
+                    System.out.println("No se pudo completar el registro de la venta");
+                     }
+
+                    } else {
+                        System.out.println("Stock insuficiente. Venta cancelada");
+                    }
+
+                    break;
+}
             case 8:
                 try {
                 System.out.println("Ingrese el codigo del producto:");
