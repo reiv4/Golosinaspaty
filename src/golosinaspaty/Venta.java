@@ -1,7 +1,7 @@
 package golosinaspaty;
 import java.util.ArrayList; 
 
-public class Venta {
+public class Venta implements Comprobante{
   private int numeroVenta;
     private String fecha;
     private ArrayList<DetalleVenta> detalles;
@@ -81,7 +81,19 @@ public class Venta {
         this.total = suma;
         return total;
     }
-    public void mostrarComprobante() {
+    @Override
+    public void mostrarDatos() {
+        System.out.println("Venta N°: " + numeroVenta);
+        System.out.println("Fecha: " + fecha);
+        System.out.printf("Total: S/ %.2f%n", calcularTotal());
+        }
+    @Override
+    public double calcularImporte() {
+    return calcularTotal();
+    }
+
+    @Override
+   public void mostrarComprobante() {
         System.out.println("--------------------------------");
         System.out.println("        GOLOSINAS PATY");
         System.out.println("--------------------------------");
@@ -100,5 +112,8 @@ public class Venta {
         System.out.println("---------------------------------");
     }
 }
+    
+    
+
 
 

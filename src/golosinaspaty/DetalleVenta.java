@@ -1,6 +1,6 @@
 package golosinaspaty;
 
-public class DetalleVenta {
+public class DetalleVenta implements Mostrable, Calculable{
     private final Producto producto;
     private final int cantidad;
     private final double precioAplicado;
@@ -57,10 +57,15 @@ public class DetalleVenta {
     public double calcularSubtotal() {
         return cantidad * precioAplicado;
     }
+    @Override
+    public double calcularImporte() {
+    return subtotal;
+}
     
+    @Override
     public void mostrarDatos() {
         System.out.printf("%s | %s | Cantidad: %d | Precio: S/ %.2f | Subtotal: S/ %.2f%n",
-                producto.getCodigo(), producto.getNombre(),
-                cantidad, precioAplicado, subtotal);
-    }
+            producto.getCodigo(), producto.getNombre(),
+            cantidad, precioAplicado, subtotal);
+}
 }
