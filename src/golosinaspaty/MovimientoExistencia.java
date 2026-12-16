@@ -50,6 +50,9 @@ public abstract class MovimientoExistencia implements Mostrable{
     // cada clase hija lo implementa y devuelve su propio tipo
     public abstract String getTipo();
     
+    // cada clase hija indica si el movimiento aumenta o disminuye el stock
+    public abstract int getEfectoStock();
+    
     // Las subclases pueden llamar a super.mostrarDatos() y agregan lo suyo
     @Override
     public void mostrarDatos() {
