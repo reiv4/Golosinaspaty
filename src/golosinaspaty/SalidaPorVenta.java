@@ -24,6 +24,12 @@ public class SalidaPorVenta extends MovimientoExistencia {
     public String getTipo() {
         return "Salida por venta";
     }
+    
+    // las ventas disminuyen las unidades del inventario
+    @Override
+    public int getEfectoStock() {
+        return -cantidad;
+    }
 
     // mostramos los datos del movimiento y añadimos el numero de venta
     @Override
