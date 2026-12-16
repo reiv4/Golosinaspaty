@@ -180,5 +180,27 @@ public class Inventario {
         }
         return movimientoNeto;
     }
+        public void listarReposiciones() {
+        boolean hayReposiciones = false;
+        System.out.println("REPOSICIONES DE " + nombreBodega);
+        for (MovimientoExistencia m : movimientos) {
+            if (m instanceof Reposicion) {
+                Reposicion r = (Reposicion) m;
+                System.out.println(r.getProducto().getNombre() + " - Cantidad: " + r.getCantidad() + " - Fecha: " + r.getFecha() + " - Proveedor: " + r.getProveedor());
+                hayReposiciones = true;
+            }
+        }
+        if (!hayReposiciones) {
+            System.out.println("No hay reposiciones registradas");
+        }
+    }
 
+    public double calcularValorInventario() {
+        double total = 0;
+        for (Producto p : productos) {
+            Calculable c = p;
+            total = total + c.calcularImporte();
+        }
+        return total;
+    }
 }
