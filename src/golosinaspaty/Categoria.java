@@ -1,6 +1,6 @@
 package golosinaspaty;
 
-public class Categoria {
+public class Categoria implements Mostrable {
     private int idCategoria;
     private String nombre;
     
@@ -31,6 +31,7 @@ public class Categoria {
         this.nombre = nombre;
     }
     
+    @Override
     public void mostrarDatos() {
         System.out.printf("Categoria %d | Nombre: %s%n", idCategoria, nombre);
     }
