@@ -168,4 +168,17 @@ public class Inventario {
             System.out.println("--------------------");
         }
     }
+    
+    // calculamos la diferencia entre las entradas y salidas de un producto
+    public int calcularMovimientoNeto(String codigo) {
+        int movimientoNeto = 0;
+        // recorremos los movimientos registrados del inventario
+        for (MovimientoExistencia m : movimientos) {
+            if (m.getProducto().getCodigo().equals(codigo)) {
+                movimientoNeto += m.getEfectoStock();
+            }
+        }
+        return movimientoNeto;
+    }
+
 }
