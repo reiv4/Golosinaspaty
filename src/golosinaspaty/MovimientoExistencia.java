@@ -1,7 +1,7 @@
 
 package golosinaspaty;
-
-public class MovimientoExistencia {
+//guarda los datos comunes de todo movimiento e implementa la interfaz mostrable, por lo que debe mostrar los datos
+public abstract class MovimientoExistencia implements Mostrable{
 
     // Atributos protected para que las clases hijas puedan usarlos
     protected Producto producto;
@@ -47,11 +47,11 @@ public class MovimientoExistencia {
     public String getFecha() {
         return fecha;
     }
-
-    public String getTipo() {
-        return "Movimiento";
-    }
-    // Las subclases pueden llamaa a super.mostrarDatos() y agregan lo suyo
+    // cada clase hija lo implementa y devuelve su propio tipo
+    public abstract String getTipo();
+    
+    // Las subclases pueden llamar a super.mostrarDatos() y agregan lo suyo
+    @Override
     public void mostrarDatos() {
         System.out.println("Tipo:     "+getTipo());
         System.out.println("Producto: "+producto.getCodigo()+" - "+ producto.getNombre());

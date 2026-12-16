@@ -1,7 +1,7 @@
 
 package golosinaspaty;
-
-public class Producto {
+// implementa mostrable y caculable, para mostrar los datos y calcular el valor de las unidades en stock
+public class Producto implements Mostrable, Calculable{
     private String codigo;
     private String nombre;
     private double precio;
@@ -39,8 +39,8 @@ public class Producto {
         return precio;
     }
     public void setPrecio(double precio){
-        if(precio<0){
-            throw new IllegalArgumentException("El precio no puede ser negativo");
+        if(precio<=0){
+            throw new IllegalArgumentException("El precio no puede ser negativo o igual a 0");
         }
         this.precio=precio;
     }
@@ -77,6 +77,7 @@ public class Producto {
         }
         stock=stock+cantidad;
     }
+    @Override
     public void mostrarDatos() {
        System.out.println("Codigo: " + codigo);
        System.out.println("Nombre: " + nombre);
@@ -85,7 +86,14 @@ public class Producto {
        System.out.println("ID de categoria: " + categoria.getIdCategoria());
        System.out.println("Categoria: " + categoria.getNombre());
     }
+// calcular el valor de las unidades que hay en el stock
+    @Override
+    public double calcularImporte() {
+       return precio*stock;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+    
 }
-
-
-
