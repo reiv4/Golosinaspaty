@@ -24,6 +24,12 @@ public class Reposicion extends MovimientoExistencia {
     public String getTipo() {
         return "Reposicion";
     }
+    
+    // las reposiciones aumentan las unidades del inventario
+    @Override
+    public int getEfectoStock() {
+        return cantidad;
+    }
 
     // mostramos los datos del padre y agregamos el proveedor
     @Override
