@@ -20,7 +20,10 @@ public class Main {
         System.out.println(" 7. Registrar venta ");
         System.out.println(" 8. Registrar nuevo producto ");
         System.out.println(" 9. Consultar movimientos ");
-        System.out.println(" 10. Salir ");
+        System.out.println("10. Consultar reposiciones por proveedor");
+        System.out.println("11. Consultar movimiento neto de un producto");
+        System.out.println("12. Calcular valor del inventario");
+        System.out.println("13. Salir");
         System.out.println(" Seleccione una opcion ");
         opcion=sc.nextInt();
         
@@ -202,14 +205,38 @@ public class Main {
                 inventario.listarMovimientos();
                  break;
             case 10:
-                System.out.println("Salio del Sistema");
-                 break;
+                System.out.println("--- REPOSICIONES POR PROVEEDOR ---");
+                inventario.listarReposiciones();
+                break;
+
+            case 11:
+                System.out.println("--- MOVIMIENTO NETO DE PRODUCTO ---");
+                System.out.print("Ingrese el codigo del producto: ");
+                String codigo = sc.next();
+
+                int movimientoNeto = inventario.calcularMovimientoNeto(codigo);
+
+                System.out.println("Movimiento neto: " + movimientoNeto);
+                break;
+
+            case 12:
+                System.out.println("--- VALOR DEL INVENTARIO ---");
+                double valorTotal = inventario.calcularValorInventario();
+
+                System.out.printf("Valor total del inventario: S/ %.2f%n", valorTotal);
+                break;
+
+            case 13:
+                System.out.println("Salio del sistema");
+                break;
+
             default:
-                System.out.println("Opcion no valida");
+                System.out.println("Opcion no valida.");
+                break;
             }
                
-        } while (opcion !=10);
-      
+              } while (opcion !=13);
+        
     } 
         
 }
